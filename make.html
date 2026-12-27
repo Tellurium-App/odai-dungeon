@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>自分のダンジョンを作る | お題ダンジョン</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: hsl(220 22% 7%); color: #ece9e2; font: 16px/1.8 "BIZ UDPGothic", "Yu Gothic UI", system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 28px 18px 48px; }
+h1 { font-size: 24px; line-height: 1.4; margin: 0 0 8px; } p { margin: 0 0 16px; }
+ol { padding-left: 1.5em; margin: 24px 0; } li { margin-bottom: 18px; } li b { display: block; }
+button { font: inherit; font-weight: bold; color: #fff; background: hsl(220 55% 42%); border: 0; border-radius: 8px; padding: 12px 22px; margin-top: 8px; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+a { color: #9fc0ff; } summary { cursor: pointer; padding: 6px 0; }
+textarea { width: 100%; height: 300px; margin-top: 8px; padding: 12px; font: 13px/1.7 inherit; font-family: inherit; color: inherit; background: hsl(220 20% 12%); border: 1px solid hsl(220 18% 28%); border-radius: 8px; }
+.dim { color: #a5a29b; font-size: 14px; }
+</style></head>
+<body><main>
+<h1>自分のダンジョンを作る</h1>
+<p>行きたい場所を書くと、AIがその場所のダンジョンを考える。作るには、MetaのAI「Muse」が要る。</p>
+<ol>
+<li><b>依頼文をコピーする</b><button type="button" id="copy">依頼文をコピー</button></li>
+<li><b>Museに貼って送る</b><a href="https://muse.ai/" target="_blank" rel="noopener">Museを開く</a>。しばらくすると「お題ダンジョン」のSpaceができる。</li>
+<li><b>Spaceを開いて、行きたい場所を書く</b>「終電を逃した駅」のような、どこでもない場所でもいい。</li>
+</ol>
+<details id="more"><summary>依頼文の中身を見る</summary><textarea id="text" readonly aria-label="依頼文">「お題ダンジョン」というゲームのSpaceを作って。行きたい場所を書くと、あなた（Muse）がその場で階を考えて、それを歩いて遊ぶゲーム。
+
+画面・操作・ルールは、できあがったプログラムがある。あなたが受け持つのは「階を考えること」だけ。
+
+■ 作り方
+1. 画面には何も置かず、次のプログラムを読み込む。
+   https://tellurium-app.github.io/odai-dungeon/dungeon.js
+2. 読み込んだら、次の1行で始める。
+   Dungeon.start({ think: 考える })
+3. 「考える」は、受け取った文をそのままあなたに渡し、あなたの返事を文字のまま返す関数にする。ゲームの中から呼ばれるたびに、Spaceの中からあなたのAIへ文を送り、その場で新しく書いた返事を受け取る。先に答えを用意しておく方法や、私がチャットで送り直す方法にはしない。
+
+■ 守ってほしいこと
+- 渡す文は変えない。短くしない。足さない
+- 返事は直さずに返す。JSONの検査と直しは、プログラムがする
+- 同時に3つ頼まれることがある。順番待ちにせず、同時に考える
+- 考えられなかったときは、エラーとして返す。用意した文や前の返事で代わりにしない
+- プログラムの中身をSpaceへ写したり、似た物を作り直したりしない。読み込めなければ、そこで止まって教えて
+- 画面いっぱいに出す。まわりに題名や説明、余白を足さない
+
+■ 作り終えたら
+できなかったことだけ教えて。特に、Spaceの中からあなたのAIを呼べないなら、別の方法で代わりにせず、そう教えて。遊んで確かめるのは私がするから、試した結果を作り物で埋めないで。</textarea></details>
+<p class="dim">AIを使う分は、あなたのMuseの枠から減る。依頼文は、このサイトにあるゲームのプログラムを、あなたのSpaceで読み込むようにMuseへ頼むもの。</p>
+</main>
+<script>
+const b = document.getElementById('copy'), t = document.getElementById('text');
+b.onclick = async () => { try { await navigator.clipboard.writeText(t.value); b.textContent = 'コピーした'; } catch { document.getElementById('more').open = true; t.focus(); t.select(); b.textContent = '下の文を長押ししてコピー'; } };
+</script></body></html>
